@@ -21,6 +21,9 @@ namespace tolibichig
         // Designer дээр байхгүй тул кодоор үүсгэх хэлний сонголт
         private ComboBox cmbLang = new ComboBox();
 
+        // "Тухай" товч (кодоор үүсгэнэ)
+        private Button btnAbout = new Button();
+
         public Form1()
         {
             InitializeComponent();
@@ -38,6 +41,14 @@ namespace tolibichig
             cmbLang.SelectedIndex = 0;
             cmbLang.SelectedIndexChanged += cmbLang_SelectedIndexChanged;
             Controls.Add(cmbLang);
+
+            // "Тухай" товч: "Санах" товчны баруун талд
+            btnAbout.Text = "Тухай";
+            btnAbout.Location = new System.Drawing.Point(544, 400);
+            btnAbout.Size = new System.Drawing.Size(99, 33);
+            btnAbout.UseVisualStyleBackColor = true;
+            btnAbout.Click += btnAbout_Click;
+            Controls.Add(btnAbout);
 
             dataGridView1.ReadOnly = true;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -188,6 +199,7 @@ namespace tolibichig
             }
         }
 
+        // ---------- Designer-т холбогдсон event-үүд ----------
 
         private void txtSearch_TextChanged_1(object sender, EventArgs e)
         {
@@ -406,6 +418,8 @@ namespace tolibichig
                 MessageBox.Show("Хадгалахад алдаа гарлаа: " + ex.Message);
             }
         }
+
+        // доод талын төлөвийн мөр
         private void UpdateStatus()
         {
             int total = allWords.DefaultView.Count;
@@ -413,6 +427,20 @@ namespace tolibichig
             toolStripStatusLabel1.Text = $"Нийт: {total} үг · Санасан: {saved}";
         }
 
+        // "Тухай" товч: програмын мэдээлэл харуулна
+        private void btnAbout_Click(object? sender, EventArgs e)
+        {
+            var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            string version = v != null ? v.ToString(3) : "1.0.0";
 
+            MessageBox.Show(
+                "Англи - Монгол - Орос толь бичиг\n\n" +
+                $"Хувилбар: {version}\n" +
+                "Оюутны код: M.SW23D060\n" +
+                "Оюутны нэр: Э.Энхбат",
+                "Програмын тухай",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
     }
 }
