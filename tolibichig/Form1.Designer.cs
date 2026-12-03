@@ -45,8 +45,11 @@
             button5 = new Button();
             label5 = new Label();
             label6 = new Label();
+            statusStrip1 = new StatusStrip();
+            toolStripStatusLabel1 = new ToolStripStatusLabel();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            statusStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -62,7 +65,7 @@
             // 
             txtSearch.Location = new Point(44, 12);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(352, 23);
+            txtSearch.Size = new Size(395, 23);
             txtSearch.TabIndex = 1;
             txtSearch.TextChanged += txtSearch_TextChanged_1;
             // 
@@ -71,7 +74,7 @@
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Location = new Point(24, 58);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(329, 273);
+            dataGridView1.Size = new Size(351, 273);
             dataGridView1.TabIndex = 3;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
@@ -80,7 +83,7 @@
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView2.Location = new Point(397, 58);
             dataGridView2.Name = "dataGridView2";
-            dataGridView2.Size = new Size(184, 273);
+            dataGridView2.Size = new Size(284, 273);
             dataGridView2.TabIndex = 4;
             // 
             // label2
@@ -94,7 +97,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(196, 359);
+            label3.Location = new Point(250, 359);
             label3.Name = "label3";
             label3.Size = new Size(51, 15);
             label3.TabIndex = 6;
@@ -103,7 +106,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(397, 359);
+            label4.Location = new Point(475, 359);
             label4.Name = "label4";
             label4.Size = new Size(36, 15);
             label4.TabIndex = 7;
@@ -113,23 +116,23 @@
             // 
             txtEng.Location = new Point(66, 356);
             txtEng.Name = "txtEng";
-            txtEng.Size = new Size(100, 23);
+            txtEng.Size = new Size(149, 23);
             txtEng.TabIndex = 8;
             txtEng.TextChanged += txtEng_TextChanged;
             // 
             // txtMon
             // 
-            txtMon.Location = new Point(253, 356);
+            txtMon.Location = new Point(307, 356);
             txtMon.Name = "txtMon";
-            txtMon.Size = new Size(100, 23);
+            txtMon.Size = new Size(145, 23);
             txtMon.TabIndex = 9;
             txtMon.TextChanged += txtMon_TextChanged;
             // 
             // txtRus
             // 
-            txtRus.Location = new Point(449, 356);
+            txtRus.Location = new Point(517, 353);
             txtRus.Name = "txtRus";
-            txtRus.Size = new Size(100, 23);
+            txtRus.Size = new Size(164, 23);
             txtRus.TabIndex = 10;
             txtRus.TextChanged += txtRus_TextChanged;
             // 
@@ -137,7 +140,7 @@
             // 
             btnAdd.Location = new Point(19, 400);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(75, 23);
+            btnAdd.Size = new Size(99, 33);
             btnAdd.TabIndex = 11;
             btnAdd.Text = "Нэмэх";
             btnAdd.UseVisualStyleBackColor = true;
@@ -145,9 +148,9 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(100, 400);
+            btnUpdate.Location = new Point(124, 400);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(75, 23);
+            btnUpdate.Size = new Size(99, 33);
             btnUpdate.TabIndex = 12;
             btnUpdate.Text = "Засах";
             btnUpdate.UseVisualStyleBackColor = true;
@@ -155,9 +158,9 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(181, 400);
+            btnDelete.Location = new Point(229, 400);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(75, 23);
+            btnDelete.Size = new Size(99, 33);
             btnDelete.TabIndex = 13;
             btnDelete.Text = "Устгах";
             btnDelete.UseVisualStyleBackColor = true;
@@ -165,9 +168,9 @@
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(262, 400);
+            btnClear.Location = new Point(334, 400);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(75, 23);
+            btnClear.Size = new Size(99, 33);
             btnClear.TabIndex = 14;
             btnClear.Text = "Цэвэрлэх ";
             btnClear.UseVisualStyleBackColor = true;
@@ -175,18 +178,18 @@
             // 
             // button5
             // 
-            button5.Location = new Point(343, 400);
+            button5.Location = new Point(439, 400);
             button5.Name = "button5";
-            button5.Size = new Size(75, 23);
+            button5.Size = new Size(99, 33);
             button5.TabIndex = 15;
-            button5.Text = "санах";
+            button5.Text = "Санах";
             button5.UseVisualStyleBackColor = true;
             button5.Click += button5_Click;
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(403, 15);
+            label5.Location = new Point(461, 15);
             label5.Name = "label5";
             label5.Size = new Size(30, 15);
             label5.TabIndex = 16;
@@ -201,11 +204,27 @@
             label6.TabIndex = 17;
             label6.Text = "Англи";
             // 
+            // statusStrip1
+            // 
+            statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1 });
+            statusStrip1.Location = new Point(0, 459);
+            statusStrip1.Name = "statusStrip1";
+            statusStrip1.Size = new Size(717, 22);
+            statusStrip1.TabIndex = 18;
+            statusStrip1.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabel1
+            // 
+            toolStripStatusLabel1.Name = "toolStripStatusLabel1";
+            toolStripStatusLabel1.Size = new Size(118, 17);
+            toolStripStatusLabel1.Text = "Нийт: 0 үг · Санасан: 0";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(601, 450);
+            ClientSize = new Size(717, 481);
+            Controls.Add(statusStrip1);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(button5);
@@ -223,11 +242,15 @@
             Controls.Add(dataGridView1);
             Controls.Add(txtSearch);
             Controls.Add(label1);
+
+
             Name = "Form1";
             Text = "Гурван хэлний толь бичиг";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
+            statusStrip1.ResumeLayout(false);
+            statusStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -251,5 +274,7 @@
         private Button button5;
         private Label label5;
         private Label label6;
+        private StatusStrip statusStrip1;
+        private ToolStripStatusLabel toolStripStatusLabel1;
     }
 }
